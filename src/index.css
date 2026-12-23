@@ -356,14 +356,37 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .menu-toggle { display: inline-flex; }
   .section { padding: 72px 0; }
   .project-grid, .cap-grid { grid-template-columns: 1fr; }
-  .modal-overlay { padding: 14px; }
-  .modal { max-height: calc(100vh - 28px); }
-  .modal-content { padding: 26px 22px 32px; }
-  .modal-meta { grid-template-columns: 1fr; gap: 14px; }
-  .modal-hero { aspect-ratio: 16 / 9; }
-  .contact { padding: 76px 0; }
+  .project-body { padding: 20px 20px 16px; }
+  .project-body h3 { font-size: 28px; }
+  .project-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .project-live { padding: 14px 20px; }
+  .about-grid, .exp-layout { gap: 28px; }
+  .facts-card { padding: 22px 20px; }
+  .cap-card { padding: 22px 20px; }
+  .timeline-item h3 { font-size: 24px; }
+  .modal-overlay { padding: 12px; align-items: flex-end; }
+  .modal { max-height: calc(100dvh - 20px); border-radius: 16px; width: 100%; }
+  .modal-content { padding: 24px 18px 28px; }
+  .modal-content h2 { font-size: clamp(32px, 9vw, 48px); }
+  .modal-sub { font-size: 17px; line-height: 1.65; margin-bottom: 22px; }
+  .modal-meta { grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
+  .modal-hero { aspect-ratio: 4 / 3; }
+  .contact { padding: 72px 0; }
+  .contact-actions { flex-direction: column; align-items: stretch; }
+  .contact-actions .btn { justify-content: center; }
   .contact-details { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .contact-details span[aria-hidden="true"] { display: none; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-links { flex-wrap: wrap; gap: 12px 18px; }
+}
+@media (max-width: 420px) {
+  .container { width: min(1160px, calc(100% - 32px)); }
+  .brand-text small { display: none; }
+  .brand-text strong { font-size: 14px; }
+  .section-head h2, .section-title { font-size: clamp(30px, 9vw, 42px); }
+  .body-lead { font-size: 18px; }
+  .btn { width: 100%; justify-content: center; }
+  .contact h2 { font-size: clamp(34px, 10vw, 52px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

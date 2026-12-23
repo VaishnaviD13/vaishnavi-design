@@ -357,16 +357,16 @@ export default function FunHero({ onNavigate }) {
   const go = (id) => onNavigate?.(id) ?? document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   return (
-    <section className="hero-playful relative overflow-hidden bg-[#F3F4EF] text-[#131313]" style={{ minHeight: '92vh' }}>
+    <section className="hero-playful relative overflow-hidden bg-[#F3F4EF] text-[#131313]">
       {/* Top row: intro left, pixel globe + recap label right */}
-      <div className="mx-auto flex w-[min(1280px,calc(100%-48px))] flex-col gap-10 pt-28 md:flex-row md:items-start md:justify-between md:pt-32">
-        <p className="max-w-[480px] text-[19px] leading-[1.7] md:text-[25px] md:leading-[1.75]" style={{ fontFamily: "'Manrope', sans-serif" }}>
+      <div className="mx-auto flex w-[min(1280px,calc(100%-40px))] flex-col gap-8 pt-24 sm:pt-28 md:w-[min(1280px,calc(100%-48px))] md:flex-row md:items-start md:justify-between md:gap-10 md:pt-32">
+        <p className="max-w-[480px] text-[18px] leading-[1.75] sm:text-[21px] md:text-[25px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
           7+ years fueled by coffee{' '}
-          <span className="mx-1 inline-flex items-center gap-2 rounded-full border border-[#cfcfc8] bg-[#F8F8F5] px-3 py-1 align-middle text-[14px] md:text-[16px]">
+          <span className="mx-0.5 inline-flex items-center gap-1.5 rounded-full border border-[#cfcfc8] bg-[#F8F8F5] px-2.5 py-1 align-middle text-[13px] sm:mx-1 sm:gap-2 sm:px-3 sm:text-[15px] md:text-[16px]">
             <span>☕</span><span className="font-semibold text-[#131313]">3</span><span className="text-[#7d7d77]">today</span>
           </span>{' '}
           and too many running shoes{' '}
-          <span className="mx-1 inline-flex items-center gap-2 rounded-full border border-[#cfcfc8] bg-[#F8F8F5] px-3 py-1 align-middle text-[14px] md:text-[16px]">
+          <span className="mx-0.5 inline-flex items-center gap-1.5 rounded-full border border-[#cfcfc8] bg-[#F8F8F5] px-2.5 py-1 align-middle text-[13px] sm:mx-1 sm:gap-2 sm:px-3 sm:text-[15px] md:text-[16px]">
             <span>👟</span><span className="font-semibold text-[#131313]">1,460</span><span className="text-[#7d7d77]">km</span>
           </span>
           , I build things people actually enjoy using.
@@ -375,23 +375,23 @@ export default function FunHero({ onNavigate }) {
         <button
           type="button"
           onClick={() => go('work')}
-          className="group flex shrink-0 items-center gap-3 self-start rounded-full bg-[#131313] py-2 pl-2 pr-4 text-white transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#131313]"
+          className="group flex w-fit shrink-0 items-center gap-3 self-start rounded-full bg-[#131313] py-2 pl-2 pr-4 text-white transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#131313]"
           aria-label="View my 2026 recap — jump to selected work"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F3F4EF]">
-            <PixelGlobe size={32} />
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F3F4EF] sm:h-10 sm:w-10">
+            <PixelGlobe size={30} />
           </span>
-          <span className="text-[12px] font-medium tracking-tight" style={{ fontFamily: "'Space Mono', monospace" }}>
+          <span className="text-[11px] font-medium tracking-tight sm:text-[12px]" style={{ fontFamily: "'Space Mono', monospace" }}>
             View my 2026 recap
           </span>
         </button>
       </div>
 
       {/* Bottom: huge headline + wandering pixel creatures */}
-      <div className="mx-auto flex w-[min(1280px,calc(100%-48px))] flex-col justify-end pb-12 pt-40 md:pb-14 md:pt-56">
+      <div className="mx-auto flex w-[min(1280px,calc(100%-40px))] flex-col justify-end pb-10 pt-24 sm:pb-12 sm:pt-32 md:w-[min(1280px,calc(100%-48px))] md:pb-14 md:pt-56">
         <div className="relative">
           {/* Creatures sit on the top edge of the headline letters */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-20 md:h-24">
+          <div className="pointer-events-none absolute inset-x-0 -top-2 z-20 h-16 sm:h-20 md:top-0 md:h-24">
             <AnimatePresence mode="wait">
               {showChars && (
                 <motion.div
@@ -406,8 +406,8 @@ export default function FunHero({ onNavigate }) {
                     <motion.div
                       key={char.id}
                       className="pointer-events-auto absolute inset-0"
-                      initial={reduce ? { opacity: 0 } : { opacity: 0, y: -70 }}
-                      animate={reduce ? { opacity: 1 } : { opacity: 1, y: [-70, 0, -8, 0] }}
+                      initial={reduce ? { opacity: 0 } : { opacity: 0, y: -50 }}
+                      animate={reduce ? { opacity: 1 } : { opacity: 1, y: [-50, 0, -6, 0] }}
                       transition={
                         reduce
                           ? { duration: 0.25 }
@@ -433,8 +433,8 @@ export default function FunHero({ onNavigate }) {
           </div>
 
           <h1
-            className="relative grid whitespace-normal font-semibold leading-[0.9] tracking-[-0.045em] md:whitespace-nowrap"
-            style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(48px, 10vw, 150px)' }}
+            className="relative grid max-w-full font-semibold leading-[0.92] tracking-[-0.04em] [overflow-wrap:anywhere] lg:whitespace-nowrap lg:[overflow-wrap:normal]"
+            style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(42px, 10.5vw, 150px)' }}
             aria-label={headlineKey}
           >
             <AnimatePresence initial={false} mode={reduce ? 'wait' : 'sync'}>
@@ -452,12 +452,12 @@ export default function FunHero({ onNavigate }) {
           </h1>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="mt-8 flex flex-col items-start justify-between gap-5 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-end sm:gap-6">
           <p className="max-w-[440px] text-[14px] leading-7 text-[#5f6762]" style={{ fontFamily: "'Manrope', sans-serif" }}>
             UI/UX designer working across fintech, SaaS, and mobile — turning messy problems into
             interfaces people actually enjoy using.
           </p>
-          <div className="flex items-center gap-6 text-[13px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
+          <div className="flex items-center gap-5 text-[13px] sm:gap-6" style={{ fontFamily: "'Manrope', sans-serif" }}>
             <a className="transition-colors hover:text-[#3E6A56]" href="#work" onClick={(e) => { e.preventDefault(); go('work') }}>See my work</a>
             <a className="transition-colors hover:text-[#3E6A56]" href="#contact" onClick={(e) => { e.preventDefault(); go('contact') }}>Let’s talk</a>
           </div>
@@ -465,11 +465,11 @@ export default function FunHero({ onNavigate }) {
       </div>
 
       {/* Right edge: thin vertical scroll line with percentage */}
-      <div className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 md:flex" aria-hidden="true">
+      <div className="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex" aria-hidden="true">
         <span className="text-[10px] tracking-wider text-[#5f6762]" style={{ fontFamily: "'Space Mono', monospace" }}>
           {String(scrollPct).padStart(2, '0')}%
         </span>
-        <div className="relative h-32 w-px bg-[#cfcfc8]">
+        <div className="relative h-28 w-px bg-[#cfcfc8]">
           <div className="absolute inset-x-0 top-0 bg-[#131313] transition-[height] duration-150" style={{ height: `${scrollPct}%` }} />
         </div>
       </div>

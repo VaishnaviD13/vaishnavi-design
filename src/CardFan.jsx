@@ -166,7 +166,9 @@ export default function CardFan({ onNavigate }) {
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(true)
   const [mobileActive, setMobileActive] = useState(null)
+  const [mobileVideoPlaying, setMobileVideoPlaying] = useState(false)
   const videoRef = useRef(null)
+  const mobileVideoRef = useRef(null)
   const current = focused ?? active
 
   const navigate = (href, external) => {
@@ -188,6 +190,16 @@ export default function CardFan({ onNavigate }) {
     }
   }
 
+  const stopMobileVideo = () => {
+    setMobileVideoPlaying(false)
+    const v = mobileVideoRef.current
+    if (v) {
+      v.pause()
+      v.muted = true
+      v.currentTime = 0
+    }
+  }
+
   const handlePlay = (e) => {
     e?.stopPropagation?.()
     const v = videoRef.current
@@ -202,6 +214,20 @@ export default function CardFan({ onNavigate }) {
     if (!v) return
     v.muted = !v.muted
     setMuted(v.muted)
+  }
+
+  const handleMobilePlay = (e) => {
+    e?.stopPropagation?.()
+    const v = mobileVideoRef.current
+    if (!v) return
+    if (mobileVideoPlaying) {
+      v.pause()
+      v.muted = true
+      setMobileVideoPlaying(false)
+      return
+    }
+    v.muted = false
+    v.play().then(() => setMobileVideoPlaying(true)).catch(() => {})
   }
 
   const handleCardClick = (card) => {
@@ -243,21 +269,21 @@ export default function CardFan({ onNavigate }) {
   }
 
   return (
-    <section className="bg-[#F6F1E9] px-4 py-10 md:py-16" aria-label="Explore the portfolio">
+    <section className="bg-[#F6F1E9] px-3 py-10 sm:px-4 md:py-16" aria-label="Explore the portfolio">
       <div
-        className="mx-auto w-full max-w-[1200px] overflow-hidden rounded-[20px] border border-[#e9e3d8] bg-[#FBFAF7] px-5 py-10 shadow-[0_10px_40px_rgba(43,51,71,0.05)] md:px-10 md:py-14"
+        className="mx-auto w-full max-w-[1200px] overflow-hidden rounded-[20px] border border-[#e9e3d8] bg-[#FBFAF7] px-4 py-8 shadow-[0_10px_40px_rgba(43,51,71,0.05)] sm:px-5 sm:py-10 md:px-10 md:py-14"
         style={{ backgroundImage: 'radial-gradient(#d9d4ca 0.8px, transparent 0.8px)', backgroundSize: '22px 22px' }}
       >
-        <div className="mb-8 flex items-end justify-between gap-6">
+        <div className="mb-7 flex flex-col gap-3 md:mb-8 md:flex-row md:items-end md:justify-between md:gap-6">
           <div>
             <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#6e7a71]" style={{ fontFamily: "'Figtree', sans-serif" }}>
               A little peek
             </p>
-            <h2 className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#2B3347] md:text-[48px]" style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>
+            <h2 className="text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[#2B3347] sm:text-[36px] md:text-[48px]" style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>
               The work, the play,<br />the person behind it.
             </h2>
           </div>
-          <p className="hidden max-w-[320px] text-[16px] leading-[1.7] text-[#6a6f7a] md:block" style={{ fontFamily: "'Figtree', sans-serif" }}>
+          <p className="max-w-[320px] text-[15px] leading-[1.7] text-[#6a6f7a] md:block md:text-[16px]" style={{ fontFamily: "'Figtree', sans-serif" }}>
             A few doors into how I think, design, and keep learning.
           </p>
         </div>
@@ -355,43 +381,58 @@ export default function CardFan({ onNavigate }) {
         </div>
 
         {/* Mobile swipeable snap carousel — first tap activates, second tap opens */}
-        <div className="md:hidden -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 pt-6">
+        <div className="md:hidden -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 pt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CARDS.map((card) => {
             const isActive = mobileActive === card.id
+            const isVideo = card.id === 'video'
             return (
               <button
                 key={card.id}
                 type="button"
                 onClick={() => {
-                  if (!isActive) { setMobileActive(card.id); return }
-                  if (card.id === 'video') handlePlay()
+                  if (!isActive) {
+                    setMobileActive(card.id)
+                    if (!isVideo) stopMobileVideo()
+                    return
+                  }
+                  if (isVideo) handleMobilePlay()
                   else handleCardClick(card)
                 }}
-                className={`relative h-[360px] w-[290px] flex-none snap-center overflow-hidden rounded-[28px] p-7 text-left ${isActive ? 'ring-2 ring-[#131313]' : ''}`}
+                className={`relative h-[340px] w-[82vw] max-w-[300px] flex-none snap-center overflow-hidden rounded-[26px] p-6 text-left shadow-[0_8px_24px_rgba(43,51,71,0.08)] sm:h-[360px] sm:w-[290px] ${isActive ? 'ring-2 ring-[#2B3347] ring-offset-2 ring-offset-[#FBFAF7]' : ''}`}
                 style={{ background: card.bg }}
-                aria-label={card.label}
+                aria-label={isActive ? card.button : `Activate ${card.label}`}
               >
-                {card.video ? (
+                {isVideo ? (
                   <>
-                    <video src={card.video} muted loop autoPlay playsInline className="absolute inset-0 h-full w-full object-cover" aria-hidden="true" />
-                    <div className="absolute inset-0 bg-black/20" />
+                    <video ref={mobileVideoRef} src={card.video} muted={!mobileVideoPlaying} loop playsInline className="absolute inset-0 h-full w-full object-cover" aria-hidden="true" />
+                    <div className={`absolute inset-0 transition-colors ${mobileVideoPlaying ? 'bg-black/15' : 'bg-black/28'}`} />
+                    <div className="absolute left-4 top-4 z-10 rounded-full bg-white/88 px-3 py-1.5 text-[11px] font-semibold text-[#2B3347]" style={{ fontFamily: "'Figtree', sans-serif" }}>
+                      {mobileVideoPlaying ? 'Sound on' : 'Tap for sound'}
+                    </div>
+                    {!mobileVideoPlaying && (
+                      <div className="absolute left-1/2 top-1/2 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#2B3347] shadow-lg">
+                        <svg width="20" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5"><path d="M8 5l12 7-12 7z" /></svg>
+                      </div>
+                    )}
                     <div className="relative z-10 flex h-full flex-col justify-end">
-                      <p className="text-[15px] font-medium text-white/85" style={{ fontFamily: "'Figtree', sans-serif" }}>Tap again to play with sound</p>
-                      <h3 className="mt-1 text-[36px] font-bold leading-none text-white" style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>
+                      <p className="text-[14px] font-medium text-white/85" style={{ fontFamily: "'Figtree', sans-serif" }}>
+                        {isActive ? (mobileVideoPlaying ? 'Tap to pause' : 'Tap to play with sound') : 'Tap to activate'}
+                      </p>
+                      <h3 className="mt-1 text-[34px] font-bold leading-none text-white" style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>
                         {card.label}
                       </h3>
                     </div>
                   </>
                 ) : (
                   <>
-                    <h3 className="text-[36px] font-bold leading-[0.95] tracking-[-0.02em] text-[#2B3347]" style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>
+                    <h3 className="text-[34px] font-bold leading-[0.95] tracking-[-0.02em] text-[#2B3347]" style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>
                       {card.label}
                     </h3>
-                    <p className="mt-5 text-[17px] leading-[1.45] text-[#3f4658]" style={{ fontFamily: "'Figtree', sans-serif" }}>
+                    <p className="mt-4 max-w-[240px] text-[16px] leading-[1.5] text-[#3f4658]" style={{ fontFamily: "'Figtree', sans-serif" }}>
                       {card.desc}
                     </p>
-                    <div className="absolute bottom-7 left-7">
-                      <span className="inline-flex rounded-[8px] bg-[#131313] px-5 py-3 text-[15px] font-medium text-white" style={{ fontFamily: "'Figtree', sans-serif" }}>
+                    <div className="absolute bottom-6 left-6 right-6">
+                      <span className="inline-flex max-w-full rounded-[8px] bg-[#131313] px-4 py-3 text-[14px] font-medium text-white" style={{ fontFamily: "'Figtree', sans-serif" }}>
                         {isActive ? card.button : 'Tap to explore'}
                       </span>
                     </div>
@@ -401,6 +442,9 @@ export default function CardFan({ onNavigate }) {
             )
           })}
         </div>
+        <p className="mt-3 text-center text-[12px] text-[#6e7a71] md:hidden" style={{ fontFamily: "'Figtree', sans-serif" }}>
+          Swipe to explore · tap a card to open
+        </p>
       </div>
     </section>
   )
